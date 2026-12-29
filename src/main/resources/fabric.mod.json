@@ -4,10 +4,19 @@
   "version": "${version}",
   "name": "Duststalker",
   "description": "A semi-transparent predator that stalks desert biomes.",
-  "authors": ["boborex6666-bit"],
+  "authors": [
+    "boborex6666-bit"
+  ],
   "license": "MIT",
   "environment": "*",
-  "entrypoints": { "main": ["net.boborex6666.duststalker.DuststalkerMod"] },
+  "entrypoints": {
+    "main": [
+      "net.boborex6666.duststalker.DuststalkerMod"
+    ],
+    "client": [
+      "net.boborex6666.duststalker.DuststalkerClient"
+    ]
+  },
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "26.3",
