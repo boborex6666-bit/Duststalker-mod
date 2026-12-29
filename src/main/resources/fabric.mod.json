@@ -7,11 +7,9 @@
   "authors": ["boborex6666-bit"],
   "license": "MIT",
   "environment": "*",
-  "entrypoints": {
-    "main": ["net.boborex6666.duststalker.DuststalkerMod"]
-  },
+  "entrypoints": { "main": ["net.boborex6666.duststalker.DuststalkerMod"] },
   "depends": {
-    "fabricloader": ">=0.19.3",
+    "fabricloader": ">=0.20.1",
     "minecraft": "26.3",
     "java": ">=25",
     "fabric-api": "*"
