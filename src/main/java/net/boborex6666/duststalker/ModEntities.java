@@ -8,7 +8,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
@@ -28,7 +28,7 @@ public final class ModEntities {
     public static void initialize() {
         FabricDefaultAttributeRegistry.register(DUSTSTALKER, DuststalkerEntity.createAttributes());
         BiomeModifications.addSpawn(
-                BiomeSelectors.tag(BiomeTags.IS_DESERT),
+                BiomeSelectors.tag(TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(DuststalkerMod.MOD_ID, "duststalker_deserts"))),
                 MobCategory.MONSTER,
                 DUSTSTALKER,
                 10,
