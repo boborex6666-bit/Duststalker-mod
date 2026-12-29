@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "duststalker",
+  "version": "${version}",
+  "name": "Duststalker",
+  "description": "A semi-transparent predator that stalks desert biomes.",
+  "authors": ["boborex6666-bit"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.boborex6666.duststalker.DuststalkerMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
