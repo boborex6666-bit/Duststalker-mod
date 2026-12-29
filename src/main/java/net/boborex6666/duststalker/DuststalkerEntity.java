@@ -3,6 +3,9 @@ package net.boborex6666.duststalker;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -21,6 +24,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 public final class DuststalkerEntity extends Monster {
+    private static final EntityDataAccessor<Integer> REVEAL_TICKS = SynchedEntityData.defineId(DuststalkerEntity.class, EntityDataSerializers.INT);
     private int leapCooldown;
 
     public DuststalkerEntity(EntityType<? extends DuststalkerEntity> type, Level level) {
@@ -36,6 +40,23 @@ public final class DuststalkerEntity extends Monster {
                 .add(Attributes.MOVEMENT_SPEED, 0.31)
                 .add(Attributes.FOLLOW_RANGE, 32.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.35);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(REVEAL_TICKS, 0);
+    }
+
+    public boolean isRevealed() {
+        return this.entityData.get(REVEAL_TICKS) > 0;
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+        boolean hurt = super.hurtServer(level, source, amount);
+        if (hurt) this.entityData.set(REVEAL_TICKS, 200);
+        return hurt;
     }
 
     @Override
@@ -64,6 +85,9 @@ public final class DuststalkerEntity extends Monster {
     @Override
     public void tick() {
         super.tick();
+        if (!this.level().isClientSide() && this.entityData.get(REVEAL_TICKS) > 0) {
+            this.entityData.set(REVEAL_TICKS, this.entityData.get(REVEAL_TICKS) - 1);
+        }
         if (this.leapCooldown > 0) this.leapCooldown--;
 
         if (!this.level().isClientSide() && this.getTarget() != null
