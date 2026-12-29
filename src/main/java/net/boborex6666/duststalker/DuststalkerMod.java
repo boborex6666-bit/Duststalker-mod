@@ -7,6 +7,7 @@ public final class DuststalkerMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        System.out.println("[Duststalker] Mod initialized.");
+        ModEntities.initialize();
+        System.out.println("[Duststalker] Registered the Duststalker mob.");
     }
 }
