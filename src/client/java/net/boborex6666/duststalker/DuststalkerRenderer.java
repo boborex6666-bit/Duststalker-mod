@@ -1,5 +1,7 @@
 package net.boborex6666.duststalker;
 
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
@@ -28,7 +30,13 @@ public final class DuststalkerRenderer extends MobRenderer<DuststalkerEntity, Du
 
     @Override
     protected RenderType getRenderType(DuststalkerRenderState state, boolean bodyVisible, boolean translucent, boolean glowing) {
-        return RenderType.entityTranslucent(this.getTextureLocation(state));
+        Identifier texture = this.getTextureLocation(state);
+        RenderSetup setup = RenderSetup.builder(RenderPipelines.ENTITY_TRANSLUCENT)
+                .withTexture("Sampler0", texture)
+                .useLightmap()
+                .useOverlay()
+                .createRenderSetup();
+        return RenderType.create("duststalker_translucent", setup);
     }
 
     @Override
