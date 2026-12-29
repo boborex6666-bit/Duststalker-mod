@@ -99,7 +99,6 @@ public final class DuststalkerEntity extends Monster {
             double length = Math.sqrt(dx * dx + dz * dz);
             if (length > 0.001) {
                 this.setDeltaMovement(dx / length * 0.85, 0.62, dz / length * 0.85);
-                this.hasImpulse = true;
                 this.leapCooldown = 60;
             }
         }
