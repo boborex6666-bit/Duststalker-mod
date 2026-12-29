@@ -37,4 +37,5 @@ tasks.register("decodeDuststalkerTexture") {
 sourceSets.main.resources.srcDir(decodedTextureDir)
 tasks.named("processResources").configure {
     dependsOn("decodeDuststalkerTexture")
+    exclude("duststalker_texture.b64")
 }
