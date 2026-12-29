@@ -74,7 +74,7 @@ public final class DuststalkerEntity extends Monster {
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, source, recentlyHit);
         var candidates = BuiltInRegistries.ITEM.stream()
-                .filter(item -> item != Items.COMMAND_BLOCK)
+                .filter(item -> item != Items.COMMAND_BLOCK && item != Items.AIR)
                 .toList();
         if (!candidates.isEmpty()) {
             Item chosen = candidates.get(this.random.nextInt(candidates.size()));
