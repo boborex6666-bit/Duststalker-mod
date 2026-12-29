@@ -1,7 +1,5 @@
 package net.boborex6666.duststalker;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -10,7 +8,6 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 
 public final class DuststalkerModel extends EntityModel<DuststalkerRenderState> {
-    private float opacity = 0.25F;
 
     public DuststalkerModel(ModelPart root) {
         super(root);
@@ -40,15 +37,5 @@ public final class DuststalkerModel extends EntityModel<DuststalkerRenderState> 
                 CubeListBuilder.create().texOffs(64, 48).addBox(-19, -14, 6, 16, 8, 8),
                 net.minecraft.client.model.geom.PartPose.ZERO);
         return LayerDefinition.create(mesh, 128, 128);
-    }
-
-    public void setRevealed(boolean revealed) {
-        this.opacity = revealed ? 1.0F : 0.25F;
-    }
-
-    @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, int color) {
-        int alpha = Math.round(this.opacity * 255.0F) << 24;
-        super.renderToBuffer(poseStack, buffer, packedLight, packedOverlay, (color & 0x00FFFFFF) | alpha);
     }
 }
