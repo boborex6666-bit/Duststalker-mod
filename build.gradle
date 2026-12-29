@@ -21,3 +21,20 @@ java {
     }
     withSourcesJar()
 }
+
+def decodedTextureDir = layout.buildDirectory.dir("generated/duststalkerResources")
+
+tasks.register("decodeDuststalkerTexture") {
+    inputs.file("src/main/resources/duststalker_texture.b64")
+    outputs.file(decodedTextureDir.map { it.file("assets/duststalker/textures/entity/duststalker.png") })
+    doLast {
+        def output = decodedTextureDir.get().file("assets/duststalker/textures/entity/duststalker.png").asFile
+        output.parentFile.mkdirs()
+        output.bytes = java.util.Base64.decoder.decode(file("src/main/resources/duststalker_texture.b64").text.trim())
+    }
+}
+
+sourceSets.main.resources.srcDir(decodedTextureDir)
+tasks.named("processResources").configure {
+    dependsOn("decodeDuststalkerTexture")
+}
