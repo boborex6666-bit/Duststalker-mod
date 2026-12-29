@@ -36,11 +36,25 @@ def decodedTextureDir = layout.buildDirectory.dir("generated/duststalkerResource
 
 tasks.register("decodeDuststalkerTexture") {
     inputs.file("src/main/resources/duststalker_texture.b64")
-    outputs.file(decodedTextureDir.map { it.file("assets/duststalker/textures/entity/duststalker.png") })
+    outputs.dir(decodedTextureDir)
     doLast {
-        def output = decodedTextureDir.get().file("assets/duststalker/textures/entity/duststalker.png").asFile
-        output.parentFile.mkdirs()
-        output.bytes = java.util.Base64.decoder.decode(file("src/main/resources/duststalker_texture.b64").text.trim())
+        def textureFolder = decodedTextureDir.get().file("assets/duststalker/textures/entity").asFile
+        textureFolder.mkdirs()
+
+        def fullTexture = new File(textureFolder, "duststalker.png")
+        fullTexture.bytes = java.util.Base64.decoder.decode(file("src/main/resources/duststalker_texture.b64").text.trim())
+
+        def original = javax.imageio.ImageIO.read(fullTexture)
+        def faint = new java.awt.image.BufferedImage(original.width, original.height, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        for (int y = 0; y < original.height; y++) {
+            for (int x = 0; x < original.width; x++) {
+                int pixel = original.getRGB(x, y)
+                int alpha = (pixel >>> 24) & 0xFF
+                int faintAlpha = Math.round(alpha * 0.25F)
+                faint.setRGB(x, y, (faintAlpha << 24) | (pixel & 0x00FFFFFF))
+            }
+        }
+        javax.imageio.ImageIO.write(faint, "png", new File(textureFolder, "duststalker_faint.png"))
     }
 }
 
