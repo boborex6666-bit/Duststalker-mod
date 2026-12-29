@@ -61,6 +61,10 @@ tasks.register("decodeDuststalkerTexture") {
 sourceSets.main.resources.srcDir(decodedTextureDir)
 tasks.named("processResources").configure {
     dependsOn("decodeDuststalkerTexture")
+    inputs.property("version", project.version)
+    filesMatching("fabric.mod.json") {
+        expand("version": project.version)
+    }
     exclude("duststalker_texture.b64")
 }
 tasks.named("sourcesJar").configure {
